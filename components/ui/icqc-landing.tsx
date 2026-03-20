@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   Clock,
   Calendar,
@@ -320,14 +320,139 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    const runId = `run-${Date.now()}`;
+    const topbar = document.querySelector('[data-testid="topbar"]') as HTMLElement | null;
+    const socials = document.querySelector(
+      '[data-testid="topbar-socials"]'
+    ) as HTMLElement | null;
+    const actions = document.querySelector(
+      '[data-testid="topbar-actions"]'
+    ) as HTMLElement | null;
+    const nav = document.querySelector('[data-testid="main-nav"]') as HTMLElement | null;
+    const desktopLinks = document.querySelector(
+      '[data-testid="desktop-nav-links"]'
+    ) as HTMLElement | null;
+    const liveButton = document.querySelector('[data-testid="live-button"]') as HTMLElement | null;
+    const hero = document.querySelector('[data-testid="hero"]') as HTMLElement | null;
+
+    const topbarRect = topbar?.getBoundingClientRect();
+    const socialsRect = socials?.getBoundingClientRect();
+    const actionsRect = actions?.getBoundingClientRect();
+    const navRect = nav?.getBoundingClientRect();
+    const heroRect = hero?.getBoundingClientRect();
+    const firstDesktopLink = desktopLinks?.querySelector("a") as HTMLElement | null;
+
+    // #region agent log
+    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Debug-Session-Id": "86979c",
+      },
+      body: JSON.stringify({
+        sessionId: "86979c",
+        runId,
+        hypothesisId: "H1",
+        location: "icqc-landing.tsx:layout-topbar",
+        message: "Topbar alignment metrics",
+        data: {
+          viewportWidth: window.innerWidth,
+          iconCount: socials?.querySelectorAll("a").length ?? 0,
+          actionCount: actions?.querySelectorAll("a").length ?? 0,
+          topbarCenterX: topbarRect ? Math.round(topbarRect.left + topbarRect.width / 2) : null,
+          socialsCenterX: socialsRect ? Math.round(socialsRect.left + socialsRect.width / 2) : null,
+          actionsLeftX: actionsRect ? Math.round(actionsRect.left) : null,
+          actionsRightX: actionsRect ? Math.round(actionsRect.right) : null,
+        },
+        timestamp: Date.now(),
+      }),
+    }).catch(() => {});
+    // #endregion
+
+    // #region agent log
+    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Debug-Session-Id": "86979c",
+      },
+      body: JSON.stringify({
+        sessionId: "86979c",
+        runId,
+        hypothesisId: "H2",
+        location: "icqc-landing.tsx:styles-nav",
+        message: "Color and typography snapshot",
+        data: {
+          topbarBg: topbar ? getComputedStyle(topbar).backgroundColor : null,
+          navBg: nav ? getComputedStyle(nav).backgroundColor : null,
+          firstLinkColor: firstDesktopLink ? getComputedStyle(firstDesktopLink).color : null,
+          firstLinkFontSize: firstDesktopLink ? getComputedStyle(firstDesktopLink).fontSize : null,
+          firstLinkFontWeight: firstDesktopLink ? getComputedStyle(firstDesktopLink).fontWeight : null,
+          liveBg: liveButton ? getComputedStyle(liveButton).backgroundColor : null,
+        },
+        timestamp: Date.now(),
+      }),
+    }).catch(() => {});
+    // #endregion
+
+    // #region agent log
+    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Debug-Session-Id": "86979c",
+      },
+      body: JSON.stringify({
+        sessionId: "86979c",
+        runId,
+        hypothesisId: "H3",
+        location: "icqc-landing.tsx:hero-structure",
+        message: "Hero sizing and spacing snapshot",
+        data: {
+          navHeight: navRect ? Math.round(navRect.height) : null,
+          heroHeight: heroRect ? Math.round(heroRect.height) : null,
+          heroTop: heroRect ? Math.round(heroRect.top) : null,
+          heroText: hero?.textContent?.includes("Tarāwīḥ Today") ?? false,
+        },
+        timestamp: Date.now(),
+      }),
+    }).catch(() => {});
+    // #endregion
+
+    // #region agent log
+    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Debug-Session-Id": "86979c",
+      },
+      body: JSON.stringify({
+        sessionId: "86979c",
+        runId,
+        hypothesisId: "H4",
+        location: "icqc-landing.tsx:breakpoint-visibility",
+        message: "Desktop vs mobile nav visibility",
+        data: {
+          viewportWidth: window.innerWidth,
+          desktopNavDisplay: desktopLinks ? getComputedStyle(desktopLinks).display : null,
+          liveButtonDisplay: liveButton ? getComputedStyle(liveButton).display : null,
+          mobileMenuOpen: mobileOpen,
+        },
+        timestamp: Date.now(),
+      }),
+    }).catch(() => {});
+    // #endregion
+  }, [mobileOpen]);
+
   return (
     <div className="min-h-screen bg-[#f5f5f5] text-[#333]">
       <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
 
       {/* ═══ GOLD TOP BAR — icons centered, Member/Donate right ═══ */}
-      <div className="bg-[#c8923c]">
+      <div className="bg-[#c8923c]" data-testid="topbar">
         <div className="mx-auto flex max-w-7xl items-center justify-center px-5 py-2.5">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3" data-testid="topbar-socials">
             {[Camera, MessageCircle, Facebook, Youtube, Info].map((Icon, i) => (
               <a
                 key={i}
@@ -338,7 +463,7 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
               </a>
             ))}
 
-            <div className="ml-5 flex items-center gap-2.5">
+            <div className="ml-5 flex items-center gap-2.5" data-testid="topbar-actions">
               <a
                 href="https://my.icqcmasjid.org/"
                 target="_blank"
@@ -361,10 +486,10 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
       </div>
 
       {/* ═══ WHITE NAV — no logo, links left, LIVE button right ═══ */}
-      <nav className="sticky top-0 z-40 border-b border-gray-200 bg-white">
+      <nav className="sticky top-0 z-40 border-b border-gray-200 bg-white" data-testid="main-nav">
         <div className="mx-auto flex max-w-7xl items-center px-5">
           {/* Desktop nav links */}
-          <div className="hidden flex-1 items-center lg:flex">
+          <div className="hidden flex-1 items-center lg:flex" data-testid="desktop-nav-links">
             {siteNav.map((item) => (
               <NavDropdown key={item.label} item={item} />
             ))}
@@ -375,6 +500,7 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
             href="https://icqcmasjid.org/live/"
             target="_blank"
             rel="noopener noreferrer"
+            data-testid="live-button"
             className="hidden items-center gap-1.5 rounded bg-[#e74c3c] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#c0392b] lg:flex"
           >
             <Radio size={12} />
@@ -407,6 +533,7 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
 
       {/* ═══ HERO — Taraweeh banner with mosque background ═══ */}
       <section
+        data-testid="hero"
         className="relative flex min-h-[340px] items-center justify-center overflow-hidden bg-cover bg-center"
         style={{
           backgroundImage:

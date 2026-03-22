@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   Clock,
   Calendar,
@@ -64,6 +64,12 @@ interface NavItem {
   external?: boolean;
   active?: boolean;
   children?: NavItem[];
+}
+
+interface IqamahEntry {
+  name: string;
+  time: string;
+  target: Date;
 }
 
 export interface ICQCLandingProps {
@@ -309,6 +315,26 @@ function PrayerIcon({ name }: { name: string }) {
   return <>{map[name] || <Clock size={size} />}</>;
 }
 
+function buildLocalTimeTarget(time: string, addDays: number) {
+  const [hoursRaw, minutesRaw] = time.split(":");
+  const hours = Number(hoursRaw);
+  const minutes = Number(minutesRaw);
+  const target = new Date();
+  target.setDate(target.getDate() + addDays);
+  target.setHours(hours, minutes, 0, 0);
+  return target;
+}
+
+function formatDuration(ms: number) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:${String(
+    seconds
+  ).padStart(2, "0")}`;
+}
+
 /* ------------------------------------------------------------------ */
 /*  MAIN COMPONENT                                                     */
 /* ------------------------------------------------------------------ */
@@ -319,6 +345,33 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
   announcements = defaultAnnouncements,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const nextIqamah = useMemo<IqamahEntry | null>(() => {
+    const todayCandidates: IqamahEntry[] = prayerTimes
+      .filter((p) => p.iqamah)
+      .map((p) => ({ name: p.name, time: p.iqamah!, target: buildLocalTimeTarget(p.iqamah!, 0) }))
+      .sort((a, b) => a.target.getTime() - b.target.getTime());
+
+    const upcomingToday = todayCandidates.find((entry) => entry.target.getTime() > now.getTime());
+    if (upcomingToday) return upcomingToday;
+
+    if (!todayCandidates.length) return null;
+    const firstTomorrow = todayCandidates[0];
+    return {
+      ...firstTomorrow,
+      target: buildLocalTimeTarget(firstTomorrow.time, 1),
+    };
+  }, [prayerTimes, now]);
+
+  const countdownText = nextIqamah
+    ? formatDuration(nextIqamah.target.getTime() - now.getTime())
+    : "No upcoming iqamah";
 
   useEffect(() => {
     const runId = `run-${Date.now()}`;
@@ -557,10 +610,20 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
         <section id="prayer" className="mb-10">
           <div className="overflow-hidden rounded-xl bg-white shadow-sm">
             <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
-              <h2 className="text-lg font-bold text-[#333]">Prayer Timings</h2>
-              <span className="rounded-full bg-[#c8923c] px-3 py-1 text-xs font-semibold text-white">
-                20 Mar (30 Ramadan)
-              </span>
+              <div>
+                <h2 className="text-lg font-bold text-[#333]">Prayer Timings</h2>
+                <p className="mt-1 text-xs text-gray-500">
+                  {nextIqamah
+                    ? `Next Iqamah: ${nextIqamah.name} (${nextIqamah.time}) in ${countdownText}`
+                    : "Next Iqamah: unavailable"}
+                </p>
+              </div>
+              <div className="text-right">
+                <span className="rounded-full bg-[#c8923c] px-3 py-1 text-xs font-semibold text-white">
+                  20 Mar (30 Ramadan)
+                </span>
+                <p className="mt-1 text-xs font-semibold text-[#c8923c]">{countdownText}</p>
+              </div>
             </div>
 
             <div className="divide-y divide-gray-50">

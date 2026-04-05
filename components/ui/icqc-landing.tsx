@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import {
   Clock,
   Calendar,
   Heart,
   MapPin,
-  BookOpen,
-  Video,
   ExternalLink,
   ChevronDown,
+  ChevronLeft,
   ChevronRight,
   Sun,
   Sunrise,
@@ -21,16 +21,11 @@ import {
   X,
   Download,
   Smartphone,
-  FileText,
-  Handshake,
   Play,
   Youtube,
   Facebook,
   Mail,
   Radio,
-  Camera,
-  MessageCircle,
-  Info,
 } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
@@ -133,13 +128,25 @@ const siteNav: NavItem[] = [
 /*  DATA                                                               */
 /* ------------------------------------------------------------------ */
 
+const heroSlides = [
+  "https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1600&q=80",
+  "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=1600&q=80",
+  "https://images.unsplash.com/photo-1545167496-5a44c1d4083a?w=1600&q=80",
+];
+
+const appScreenshots = [
+  { label: "Prayer Times", color: "from-amber-100 to-amber-50" },
+  { label: "Events", color: "from-emerald-100 to-emerald-50" },
+  { label: "Live Stream", color: "from-sky-100 to-sky-50" },
+];
+
 const defaultPrayers: PrayerTime[] = [
-  { name: "Fajr", adhan: "06:22", iqamah: "06:45" },
-  { name: "Sunrise", adhan: "07:30" },
-  { name: "Ẓuhr", adhan: "01:35", iqamah: "01:50" },
-  { name: "ʿAṣr", adhan: "05:02", iqamah: "06:00" },
-  { name: "Maghrib", adhan: "07:41", iqamah: "07:46" },
-  { name: "ʿIshāʾ", adhan: "09:02", iqamah: "09:15" },
+  { name: "Fajr", adhan: "06:00", iqamah: "06:30" },
+  { name: "Sunrise", adhan: "07:09" },
+  { name: "Ẓuhr", adhan: "01:30", iqamah: "01:50" },
+  { name: "ʿAṣr", adhan: "05:05", iqamah: "06:15" },
+  { name: "Maghrib", adhan: "07:53", iqamah: "07:58" },
+  { name: "ʿIshāʾ", adhan: "09:16", iqamah: "09:20" },
 ];
 
 const defaultEvents: EventItem[] = [
@@ -221,6 +228,54 @@ function NavDropdown({ item }: { item: NavItem }) {
   );
 }
 
+function LiveDropdown() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button className="flex items-center gap-1.5 rounded bg-[#e74c3c] px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-[#c0392b]">
+        <Radio size={12} />
+        LIVE
+        <ChevronDown size={10} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="absolute right-0 top-full z-50 mt-1 min-w-[200px] rounded-md border border-gray-100 bg-white py-1 shadow-lg">
+          <a
+            href="https://icqcmasjid.org/live/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 hover:text-[#e74c3c]"
+          >
+            <Radio size={13} className="text-[#e74c3c]" />
+            LIVE Now At Masjid
+          </a>
+          <a
+            href="https://www.youtube.com/@icqcmasjid"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 hover:text-[#e74c3c]"
+          >
+            <Youtube size={13} className="text-[#e74c3c]" />
+            Youtube Channel
+          </a>
+          <a
+            href="https://www.facebook.com/icqcmasjid"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 hover:text-[#e74c3c]"
+          >
+            <Facebook size={13} className="text-[#e74c3c]" />
+            Facebook Profile
+          </a>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
@@ -279,23 +334,33 @@ function MobileNav({ open, onClose }: { open: boolean; onClose: () => void }) {
             )}
           </div>
         ))}
-        <div className="mt-4 flex gap-3">
+        <div className="mt-4 space-y-2">
           <a
-            href="https://my.icqcmasjid.org/"
+            href="https://icqcmasjid.org/live/"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 rounded-md border border-[#c8923c] py-2.5 text-center text-sm font-semibold text-[#c8923c]"
+            className="flex w-full items-center justify-center gap-2 rounded-md bg-[#e74c3c] py-2.5 text-sm font-bold text-white"
           >
-            Member
+            <Radio size={14} /> LIVE
           </a>
-          <a
-            href="https://services.madinaapps.com/donation/clients/ICQC"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 rounded-md bg-[#c8923c] py-2.5 text-center text-sm font-semibold text-white"
-          >
-            Donate
-          </a>
+          <div className="flex gap-3">
+            <a
+              href="https://my.icqcmasjid.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 rounded-md border border-[#c8923c] py-2.5 text-center text-sm font-semibold text-[#c8923c]"
+            >
+              Member
+            </a>
+            <a
+              href="https://services.madinaapps.com/donation/clients/ICQC"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 rounded-md bg-[#c8923c] py-2.5 text-center text-sm font-semibold text-white"
+            >
+              Donate
+            </a>
+          </div>
         </div>
       </nav>
     </div>
@@ -313,6 +378,187 @@ function PrayerIcon({ name }: { name: string }) {
     "ʿIshāʾ": <Star size={size} />,
   };
   return <>{map[name] || <Clock size={size} />}</>;
+}
+
+function EventModal({ event, onClose }: { event: EventItem; onClose: () => void }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+      <div
+        className="relative w-full max-w-md rounded-xl bg-white p-6 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700"
+        >
+          <X size={18} />
+        </button>
+        <h3 className="pr-8 text-lg font-bold text-[var(--foreground)]">{event.title}</h3>
+        <div className="mt-3 space-y-1.5 text-sm text-gray-500">
+          <p>
+            Date: <span className="font-semibold text-[var(--foreground)]">{event.date}</span>
+          </p>
+          <p>
+            Time: <span className="font-semibold text-[var(--foreground)]">{event.time}</span>
+          </p>
+        </div>
+        {event.description && (
+          <p className="mt-3 text-sm text-gray-500">{event.description}</p>
+        )}
+        {event.registerUrl && (
+          <a
+            href={event.registerUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-md bg-[var(--brand)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-dark)]"
+          >
+            Register Here!
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function HeroCarousel({ slides }: { slides: string[] }) {
+  const [current, setCurrent] = useState(0);
+
+  const next = useCallback(() => {
+    setCurrent((c) => (c + 1) % slides.length);
+  }, [slides.length]);
+
+  const prev = useCallback(() => {
+    setCurrent((c) => (c - 1 + slides.length) % slides.length);
+  }, [slides.length]);
+
+  useEffect(() => {
+    const timer = setInterval(next, 5000);
+    return () => clearInterval(timer);
+  }, [next]);
+
+  return (
+    <section data-testid="hero" className="relative h-[320px] overflow-hidden md:h-[420px] lg:h-[480px]">
+      {slides.map((src, i) => (
+        <div
+          key={src}
+          className="absolute inset-0 transition-opacity duration-700"
+          style={{ opacity: i === current ? 1 : 0 }}
+        >
+          <Image
+            src={src}
+            alt={`ICQC Masjid slide ${i + 1}`}
+            fill
+            className="object-cover"
+            priority={i === 0}
+            sizes="100vw"
+          />
+        </div>
+      ))}
+
+      <button
+        onClick={prev}
+        className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition-colors hover:bg-black/50"
+        aria-label="Previous slide"
+      >
+        <ChevronLeft size={22} />
+      </button>
+      <button
+        onClick={next}
+        className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white transition-colors hover:bg-black/50"
+        aria-label="Next slide"
+      >
+        <ChevronRight size={22} />
+      </button>
+
+      <div className="absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 gap-2">
+        {slides.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`h-2.5 w-2.5 rounded-full transition-colors ${
+              i === current ? "bg-white" : "bg-white/40"
+            }`}
+            aria-label={`Go to slide ${i + 1}`}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function AppScreenshotCarousel() {
+  const [current, setCurrent] = useState(0);
+  const total = appScreenshots.length;
+
+  const next = useCallback(() => {
+    setCurrent((c) => (c + 1) % total);
+  }, [total]);
+
+  const prev = useCallback(() => {
+    setCurrent((c) => (c - 1 + total) % total);
+  }, [total]);
+
+  useEffect(() => {
+    const timer = setInterval(next, 4000);
+    return () => clearInterval(timer);
+  }, [next]);
+
+  return (
+    <div className="relative flex items-center justify-center">
+      <button
+        onClick={prev}
+        className="absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gray-200/80 text-gray-600 transition-colors hover:bg-gray-300"
+        aria-label="Previous screenshot"
+      >
+        <ChevronLeft size={16} />
+      </button>
+
+      <div className="mx-10 flex h-[280px] w-[160px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-b shadow-sm">
+        {appScreenshots.map((screen, i) => (
+          <div
+            key={screen.label}
+            className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-b ${screen.color} p-5 transition-opacity duration-500 ${
+              i === current ? "block" : "hidden"
+            }`}
+          >
+            <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-[var(--brand)] text-lg font-bold text-white shadow">
+              IC
+            </div>
+            <p className="text-sm font-bold text-[var(--foreground)]">ICQC Masjid</p>
+            <p className="mt-1 text-[10px] text-gray-400">Prayer · Events · Live</p>
+            <div className="mt-4 h-px w-full bg-gray-200/60" />
+            <p className="mt-4 text-xs font-semibold text-[var(--brand)]">{screen.label}</p>
+            <div className="mt-3 w-full space-y-2">
+              <div className="h-2 rounded bg-gray-200/80" />
+              <div className="h-2 w-3/4 rounded bg-gray-200/80" />
+              <div className="h-2 w-1/2 rounded bg-gray-200/80" />
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <button
+        onClick={next}
+        className="absolute right-0 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gray-200/80 text-gray-600 transition-colors hover:bg-gray-300"
+        aria-label="Next screenshot"
+      >
+        <ChevronRight size={16} />
+      </button>
+
+      <div className="absolute -bottom-5 left-1/2 flex -translate-x-1/2 gap-1.5">
+        {appScreenshots.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setCurrent(i)}
+            className={`h-2 w-2 rounded-full transition-colors ${
+              i === current ? "bg-[var(--brand)]" : "bg-gray-300"
+            }`}
+            aria-label={`Screenshot ${i + 1}`}
+          />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function buildLocalTimeTarget(time: string, addDays: number) {
@@ -346,6 +592,7 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
+  const [eventModal, setEventModal] = useState<EventItem | null>(null);
 
   useEffect(() => {
     const timer = setInterval(() => setNow(new Date()), 1000);
@@ -373,196 +620,90 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
     ? formatDuration(nextIqamah.target.getTime() - now.getTime())
     : "No upcoming iqamah";
 
-  useEffect(() => {
-    const runId = `run-${Date.now()}`;
-    const topbar = document.querySelector('[data-testid="topbar"]') as HTMLElement | null;
-    const socials = document.querySelector(
-      '[data-testid="topbar-socials"]'
-    ) as HTMLElement | null;
-    const actions = document.querySelector(
-      '[data-testid="topbar-actions"]'
-    ) as HTMLElement | null;
-    const nav = document.querySelector('[data-testid="main-nav"]') as HTMLElement | null;
-    const desktopLinks = document.querySelector(
-      '[data-testid="desktop-nav-links"]'
-    ) as HTMLElement | null;
-    const liveButton = document.querySelector('[data-testid="live-button"]') as HTMLElement | null;
-    const hero = document.querySelector('[data-testid="hero"]') as HTMLElement | null;
-
-    const topbarRect = topbar?.getBoundingClientRect();
-    const socialsRect = socials?.getBoundingClientRect();
-    const actionsRect = actions?.getBoundingClientRect();
-    const navRect = nav?.getBoundingClientRect();
-    const heroRect = hero?.getBoundingClientRect();
-    const firstDesktopLink = desktopLinks?.querySelector("a") as HTMLElement | null;
-
-    // #region agent log
-    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Debug-Session-Id": "86979c",
-      },
-      body: JSON.stringify({
-        sessionId: "86979c",
-        runId,
-        hypothesisId: "H1",
-        location: "icqc-landing.tsx:layout-topbar",
-        message: "Topbar alignment metrics",
-        data: {
-          viewportWidth: window.innerWidth,
-          iconCount: socials?.querySelectorAll("a").length ?? 0,
-          actionCount: actions?.querySelectorAll("a").length ?? 0,
-          topbarCenterX: topbarRect ? Math.round(topbarRect.left + topbarRect.width / 2) : null,
-          socialsCenterX: socialsRect ? Math.round(socialsRect.left + socialsRect.width / 2) : null,
-          actionsLeftX: actionsRect ? Math.round(actionsRect.left) : null,
-          actionsRightX: actionsRect ? Math.round(actionsRect.right) : null,
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-
-    // #region agent log
-    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Debug-Session-Id": "86979c",
-      },
-      body: JSON.stringify({
-        sessionId: "86979c",
-        runId,
-        hypothesisId: "H2",
-        location: "icqc-landing.tsx:styles-nav",
-        message: "Color and typography snapshot",
-        data: {
-          topbarBg: topbar ? getComputedStyle(topbar).backgroundColor : null,
-          navBg: nav ? getComputedStyle(nav).backgroundColor : null,
-          firstLinkColor: firstDesktopLink ? getComputedStyle(firstDesktopLink).color : null,
-          firstLinkFontSize: firstDesktopLink ? getComputedStyle(firstDesktopLink).fontSize : null,
-          firstLinkFontWeight: firstDesktopLink ? getComputedStyle(firstDesktopLink).fontWeight : null,
-          liveBg: liveButton ? getComputedStyle(liveButton).backgroundColor : null,
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-
-    // #region agent log
-    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Debug-Session-Id": "86979c",
-      },
-      body: JSON.stringify({
-        sessionId: "86979c",
-        runId,
-        hypothesisId: "H3",
-        location: "icqc-landing.tsx:hero-structure",
-        message: "Hero sizing and spacing snapshot",
-        data: {
-          navHeight: navRect ? Math.round(navRect.height) : null,
-          heroHeight: heroRect ? Math.round(heroRect.height) : null,
-          heroTop: heroRect ? Math.round(heroRect.top) : null,
-          heroText: hero?.textContent?.includes("Tarāwīḥ Today") ?? false,
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-
-    // #region agent log
-    fetch("http://127.0.0.1:7372/ingest/1f2ca95b-e080-4ff3-be4f-c54e982f58df", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "X-Debug-Session-Id": "86979c",
-      },
-      body: JSON.stringify({
-        sessionId: "86979c",
-        runId,
-        hypothesisId: "H4",
-        location: "icqc-landing.tsx:breakpoint-visibility",
-        message: "Desktop vs mobile nav visibility",
-        data: {
-          viewportWidth: window.innerWidth,
-          desktopNavDisplay: desktopLinks ? getComputedStyle(desktopLinks).display : null,
-          liveButtonDisplay: liveButton ? getComputedStyle(liveButton).display : null,
-          mobileMenuOpen: mobileOpen,
-        },
-        timestamp: Date.now(),
-      }),
-    }).catch(() => {});
-    // #endregion
-  }, [mobileOpen]);
+  const todayFormatted = now.toLocaleDateString("en-US", { day: "2-digit", month: "short" });
 
   return (
-    <div className="min-h-screen bg-[#f5f5f5] text-[#333]">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
       <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      {eventModal && <EventModal event={eventModal} onClose={() => setEventModal(null)} />}
 
-      {/* ═══ GOLD TOP BAR — icons centered, Member/Donate right ═══ */}
-      <div className="bg-[#c8923c]" data-testid="topbar">
-        <div className="mx-auto flex max-w-7xl items-center justify-center px-5 py-2.5">
-          <div className="flex items-center gap-3" data-testid="topbar-socials">
-            {[Camera, MessageCircle, Facebook, Youtube, Info].map((Icon, i) => (
-              <a
-                key={i}
-                href="#"
-                className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 text-white transition-colors hover:bg-white/30"
-              >
-                <Icon size={14} />
-              </a>
-            ))}
-
-            <div className="ml-5 flex items-center gap-2.5" data-testid="topbar-actions">
-              <a
-                href="https://my.icqcmasjid.org/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-white px-4 py-1 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#c8923c]"
-              >
-                Member
-              </a>
-              <a
-                href="https://services.madinaapps.com/donation/clients/ICQC"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="rounded border border-white px-4 py-1 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#c8923c]"
-              >
-                Donate
-              </a>
-            </div>
+      {/* ═══ TOP UTILITY BAR ═══ */}
+      <div className="border-b border-black/10 bg-[var(--brand)]/95">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 text-xs text-white sm:px-5">
+          <div className="hidden items-center gap-3 sm:flex">
+            <a href="https://www.youtube.com/@icqcmasjid" target="_blank" rel="noopener noreferrer" className="hover:text-white/80">
+              <Youtube size={14} />
+            </a>
+            <a href="https://www.facebook.com/icqcmasjid" target="_blank" rel="noopener noreferrer" className="hover:text-white/80">
+              <Facebook size={14} />
+            </a>
+            <a href="mailto:it@icqcmasjid.org" className="hover:text-white/80">
+              <Mail size={14} />
+            </a>
+          </div>
+          <div className="ml-auto flex items-center gap-2">
+            <a
+              href="https://my.icqcmasjid.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded border border-white/70 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-white hover:text-[var(--brand)]"
+            >
+              Member
+            </a>
+            <a
+              href="https://services.madinaapps.com/donation/clients/ICQC"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded bg-white px-2.5 py-1 text-[11px] font-semibold text-[var(--brand)] transition-colors hover:bg-white/90"
+            >
+              Donate
+            </a>
           </div>
         </div>
       </div>
 
-      {/* ═══ WHITE NAV — no logo, links left, LIVE button right ═══ */}
-      <nav className="sticky top-0 z-40 border-b border-gray-200 bg-white" data-testid="main-nav">
-        <div className="mx-auto flex max-w-7xl items-center px-5">
-          {/* Desktop nav links */}
-          <div className="hidden flex-1 items-center lg:flex" data-testid="desktop-nav-links">
+      {/* ═══ HEADER ═══ */}
+      <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 sm:px-5">
+          <a href="https://icqcmasjid.org/" className="shrink-0 py-2.5" aria-label="ICQC Home">
+            <Image
+              src="https://icqcmasjid.org/wp-content/uploads/2022/02/LogoAnimatedICQC.gif"
+              alt="ICQC Logo"
+              width={859}
+              height={422}
+              className="h-12 w-auto sm:h-14"
+            />
+          </a>
+
+          <div className="hidden min-w-0 flex-1 items-center overflow-x-auto lg:flex" data-testid="desktop-nav-links">
             {siteNav.map((item) => (
               <NavDropdown key={item.label} item={item} />
             ))}
           </div>
 
-          {/* LIVE button — far right */}
-          <a
-            href="https://icqcmasjid.org/live/"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-testid="live-button"
-            className="hidden items-center gap-1.5 rounded bg-[#e74c3c] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#c0392b] lg:flex"
-          >
-            <Radio size={12} />
-            LIVE
-          </a>
+          <div className="ml-auto hidden items-center gap-2 lg:flex">
+            <a
+              href="https://my.icqcmasjid.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded border border-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-[var(--brand)] transition-colors hover:bg-[var(--brand)] hover:text-white"
+            >
+              Member
+            </a>
+            <a
+              href="https://services.madinaapps.com/donation/clients/ICQC"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded bg-[var(--brand)] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[var(--brand-dark)]"
+            >
+              Donate
+            </a>
+            <LiveDropdown />
+          </div>
 
-          {/* Mobile */}
+          {/* Mobile header */}
           <div className="flex w-full items-center justify-between py-3 lg:hidden">
-            <span className="text-base font-bold text-[#333]">ICQC Masjid</span>
+            <span className="text-sm font-medium text-gray-500">ICQC Navigation</span>
             <div className="flex items-center gap-3">
               <a
                 href="https://icqcmasjid.org/live/"
@@ -582,88 +723,75 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
             </div>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* ═══ HERO — Taraweeh banner with mosque background ═══ */}
-      <section
-        data-testid="hero"
-        className="relative flex min-h-[340px] items-center justify-center overflow-hidden bg-cover bg-center"
-        style={{
-          backgroundImage:
-            "linear-gradient(to bottom, rgba(30,30,40,0.65), rgba(30,30,40,0.80)), url('https://images.unsplash.com/photo-1564769625905-50e93615e769?w=1400&q=80')",
-        }}
-      >
-        <div className="relative z-10 px-5 py-16 text-center">
-          <h1 className="font-serif text-4xl font-bold italic text-white md:text-5xl">
-            Tarāwīḥ Today
-          </h1>
-          <p className="mt-4 text-lg font-medium text-white/90">Check Schedule</p>
-          <p className="text-2xl font-bold text-white">03/20/26</p>
-          <p className="mt-2 text-sm text-white/70">Tarāwīḥ Starts Feb 18</p>
-        </div>
-      </section>
+      {/* ═══ HERO IMAGE CAROUSEL ═══ */}
+      <HeroCarousel slides={heroSlides} />
 
       {/* ═══ MAIN CONTENT ═══ */}
-      <div className="mx-auto max-w-7xl px-5 py-10">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-5 sm:py-10 lg:py-12">
 
         {/* ── Prayer Timings Card ── */}
         <section id="prayer" className="mb-10">
-          <div className="overflow-hidden rounded-xl bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl bg-[var(--surface)] shadow-sm ring-1 ring-black/5">
             <div className="flex items-center justify-between border-b border-gray-100 px-6 py-4">
               <div>
-                <h2 className="text-lg font-bold text-[#333]">Prayer Timings</h2>
-                <p className="mt-1 text-xs text-gray-500">
-                  {nextIqamah
-                    ? `Next Iqamah: ${nextIqamah.name} (${nextIqamah.time}) in ${countdownText}`
-                    : "Next Iqamah: unavailable"}
+                <h2 className="text-lg font-bold text-[var(--foreground)]">Prayer Timings</h2>
+                <p className="mt-1 text-xs text-gray-500" suppressHydrationWarning>
+                  {todayFormatted} (17 Shawwal)
                 </p>
               </div>
               <div className="text-right">
-                <span className="rounded-full bg-[#c8923c] px-3 py-1 text-xs font-semibold text-white">
-                  20 Mar (30 Ramadan)
-                </span>
-                <p className="mt-1 text-xs font-semibold text-[#c8923c]">{countdownText}</p>
+                <p className="text-xs font-medium text-gray-500">Next Iqamah In</p>
+                <p className="mt-0.5 text-lg font-bold tabular-nums text-[var(--brand)]" suppressHydrationWarning>
+                  {countdownText}
+                </p>
               </div>
             </div>
 
+            <div className="border-b border-gray-100 px-6 py-2">
+              <p className="text-center text-xs text-gray-400" suppressHydrationWarning>
+                {todayFormatted} (17 Shawwal) &middot; 17 Shawwal 1447
+              </p>
+            </div>
+
             <div className="divide-y divide-gray-50">
-              {/* Header row */}
-              <div className="grid grid-cols-3 px-6 py-2.5 text-[11px] font-bold uppercase tracking-wider text-gray-400">
-                <span>Prayer</span>
-                <span className="text-center">Adhan</span>
-                <span className="text-right">Iqamah</span>
-              </div>
               {prayerTimes.map((p) => (
                 <div
                   key={p.name}
-                  className="grid grid-cols-3 items-center px-6 py-3 transition-colors hover:bg-gray-50/50"
+                  className="flex items-center justify-between px-6 py-3 transition-colors hover:bg-gray-50/50"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#c8923c]/10 text-[#c8923c]">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--brand)]/10 text-[var(--brand)]">
                       <PrayerIcon name={p.name} />
                     </div>
-                    <span className="text-sm font-semibold text-[#333]">{p.name}</span>
+                    <span className="text-sm font-semibold text-[var(--foreground)]">{p.name}</span>
                   </div>
-                  <span className="text-center text-sm tabular-nums text-gray-500">{p.adhan}</span>
-                  <span className="text-right text-sm font-semibold tabular-nums text-[#c8923c]">
-                    {p.iqamah || "—"}
+                  <span className="text-sm tabular-nums text-gray-600">
+                    {p.adhan}
+                    {p.iqamah && (
+                      <>
+                        <span className="mx-1.5 text-gray-300">|</span>
+                        <span className="font-semibold text-[var(--brand)]">{p.iqamah}</span>
+                      </>
+                    )}
                   </span>
                 </div>
               ))}
             </div>
 
             {/* Jumuah */}
-            <div className="border-t border-gray-100 bg-[#fdf8f0] px-6 py-4">
-              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[#c8923c]">
+            <div className="border-t border-gray-100 bg-amber-50/70 px-6 py-4">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
                 Jumuʿah
               </p>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="font-semibold text-[#333]">Jumuʿah 1 — 01:45</p>
+                  <p className="font-semibold text-[var(--foreground)]">Jumuʿah 1 - 01:45</p>
                   <p className="text-gray-500">Iqāmah @ 2:05 PM</p>
                 </div>
                 <div>
-                  <p className="font-semibold text-[#333]">Jumuʿah 2 — 02:45</p>
+                  <p className="font-semibold text-[var(--foreground)]">Jumuʿah 2 - 02:45</p>
                   <p className="text-gray-500">Iqāmah @ 3:05 PM</p>
                 </div>
               </div>
@@ -674,7 +802,7 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
                 href="https://icqcmasjid.org/yearpt"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 text-sm font-medium text-[#c8923c] transition-colors hover:text-[#a07030]"
+                className="flex items-center justify-center gap-2 text-sm font-medium text-[var(--brand)] transition-colors hover:text-[var(--brand-dark)]"
               >
                 Full Year Prayer Times
                 <ExternalLink size={12} />
@@ -685,16 +813,16 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
 
         {/* ── Upcoming Events ── */}
         <section id="events" className="mb-10">
-          <h2 className="mb-5 text-xl font-bold text-[#333]">Upcoming Events</h2>
+          <h2 className="mb-5 text-xl font-bold text-[var(--foreground)]">Upcoming Events</h2>
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {events.map((e) => (
               <div
                 key={e.title}
-                className="group overflow-hidden rounded-xl bg-white shadow-sm transition-shadow hover:shadow-md"
+                className="group overflow-hidden rounded-2xl bg-[var(--surface)] shadow-sm ring-1 ring-black/5 transition-shadow hover:shadow-md"
               >
-                <div className="h-1.5 bg-[#c8923c]" />
+                <div className="h-1.5 bg-[var(--brand)]" />
                 <div className="p-5">
-                  <h3 className="text-base font-bold text-[#333]">{e.title}</h3>
+                  <h3 className="text-base font-bold text-[var(--foreground)]">{e.title}</h3>
                   {e.description && (
                     <p className="mt-1 text-sm text-gray-500">{e.description}</p>
                   )}
@@ -711,17 +839,12 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
                       </p>
                     )}
                   </div>
-                  {e.registerUrl && (
-                    <a
-                      href={e.registerUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[#c8923c] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#b07e30]"
-                    >
-                      Register Here
-                      <ChevronRight size={14} />
-                    </a>
-                  )}
+                  <button
+                    onClick={() => setEventModal(e)}
+                    className="mt-4 inline-flex items-center gap-1.5 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-dark)]"
+                  >
+                    More Info
+                  </button>
                 </div>
               </div>
             ))}
@@ -730,15 +853,15 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
 
         {/* ── Announcements ── */}
         <section className="mb-10">
-          <h2 className="mb-5 text-xl font-bold text-[#333]">Announcements</h2>
+          <h2 className="mb-5 text-xl font-bold text-[var(--foreground)]">Announcements</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {announcements.map((a) => (
               <div
                 key={a.title}
-                className="rounded-xl bg-white p-5 shadow-sm"
+                className="rounded-2xl bg-[var(--surface)] p-5 shadow-sm ring-1 ring-black/5"
               >
                 <div className="mb-2 flex items-center justify-between">
-                  <h3 className="text-base font-bold text-[#c8923c]">{a.title}</h3>
+                  <h3 className="text-base font-bold text-[var(--brand)]">{a.title}</h3>
                   {a.date && (
                     <span className="text-xs text-gray-400">{a.date}</span>
                   )}
@@ -751,8 +874,8 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
 
         {/* ── Donate ── */}
         <section className="mb-10">
-          <div className="overflow-hidden rounded-xl bg-white shadow-sm">
-            <div className="bg-gradient-to-r from-[#c8923c] to-[#a07030] px-8 py-12 text-center">
+          <div className="overflow-hidden rounded-2xl bg-[var(--surface)] shadow-sm ring-1 ring-black/5">
+            <div className="bg-gradient-to-r from-[var(--brand)] to-[var(--brand-dark)] px-8 py-12 text-center">
               <Heart size={32} className="mx-auto mb-3 text-white/80" />
               <h2 className="text-3xl font-bold text-white">Donate to ICQC</h2>
               <p className="mx-auto mt-2 max-w-md text-white/70">
@@ -763,7 +886,7 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
                 href="https://services.madinaapps.com/donation/clients/ICQC"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-bold text-[#c8923c] transition-colors hover:bg-gray-50"
+                className="mt-6 inline-flex items-center gap-2 rounded-md bg-white px-6 py-2.5 text-sm font-bold text-[var(--brand)] transition-colors hover:bg-gray-50"
               >
                 Donate Now
                 <Heart size={14} />
@@ -774,15 +897,15 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
 
         {/* ── Download App ── */}
         <section className="mb-10">
-          <div className="grid items-center gap-6 rounded-xl bg-white p-8 shadow-sm lg:grid-cols-2">
+          <div className="grid items-center gap-6 rounded-2xl bg-[var(--surface)] p-6 shadow-sm ring-1 ring-black/5 sm:p-8 lg:grid-cols-2">
             <div>
               <div className="mb-3 flex items-center gap-2">
-                <Smartphone size={20} className="text-[#c8923c]" />
-                <h2 className="text-xl font-bold text-[#333]">Download Our App</h2>
+                <Smartphone size={20} className="text-[var(--brand)]" />
+                <h2 className="text-xl font-bold text-[var(--foreground)]">Download Our App</h2>
               </div>
               <p className="text-sm leading-relaxed text-gray-500">
                 View prayer timings, stay updated on current ICQC events &amp; programs,
-                view live and recorded events, see the latest announcements, and more.
+                view live and recorded events, see the latest announcements, and more
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
@@ -799,76 +922,48 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
                 </a>
               </div>
             </div>
-            <div className="flex justify-center">
-              <div className="flex h-[220px] w-[160px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-[#fdf8f0] p-5 shadow-sm">
-                <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-xl bg-[#c8923c] text-base font-bold text-white">
-                  IC
-                </div>
-                <p className="text-xs font-bold text-[#333]">ICQC Masjid</p>
-                <p className="text-[9px] text-gray-400">Prayer · Events · Live</p>
-                <div className="mt-3 h-px w-full bg-gray-100" />
-                <div className="mt-3 w-full space-y-1.5">
-                  <div className="h-1.5 rounded bg-gray-100" />
-                  <div className="h-1.5 w-3/4 rounded bg-gray-100" />
-                  <div className="h-1.5 w-1/2 rounded bg-gray-100" />
-                </div>
-              </div>
+            <div className="flex justify-center pb-6">
+              <AppScreenshotCarousel />
             </div>
           </div>
         </section>
 
-        {/* ── Quick Links Grid ── */}
+        {/* ── Quranic Verse ── */}
         <section className="mb-10">
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { icon: <BookOpen size={18} />, label: "Sunday School", desc: "Registration open", href: "https://icqcmasjid.org/education/sunday-school-registration/" },
-              { icon: <Video size={18} />, label: "Live Stream", desc: "Watch now", href: "https://icqcmasjid.org/live/" },
-              { icon: <Handshake size={18} />, label: "Community Aid", desc: "Assistance services", href: "https://icqcmasjid.org/services/community-assistance/" },
-              { icon: <FileText size={18} />, label: "Forms", desc: "Membership & more", href: "https://icqcmasjid.org/forms/" },
-            ].map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3 rounded-xl bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#c8923c]/10 text-[#c8923c]">
-                  {item.icon}
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-sm font-semibold text-[#333] group-hover:text-[#c8923c]">
-                    {item.label}
-                  </p>
-                  <p className="text-[11px] text-gray-400">{item.desc}</p>
-                </div>
-                <ChevronRight size={14} className="shrink-0 text-gray-300 group-hover:text-[#c8923c]" />
-              </a>
-            ))}
+          <div className="rounded-2xl bg-[var(--surface)] px-6 py-10 text-center shadow-sm ring-1 ring-black/5 sm:px-10 sm:py-14">
+            <h2 className="mb-6 text-xl font-bold text-[var(--foreground)]">Quranic Verse</h2>
+            <blockquote className="mx-auto max-w-2xl">
+              <p className="font-serif text-2xl leading-relaxed text-[var(--brand)] md:text-3xl" dir="rtl" lang="ar">
+                إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا
+              </p>
+              <p className="mt-4 text-sm italic text-gray-500">
+                &ldquo;Indeed, Allah and His angels send blessings upon the Prophet. O you who believe, ask Allah to bless him and grant him peace.&rdquo;
+              </p>
+              <p className="mt-2 text-xs font-semibold text-gray-400">
+                — Surah Al-Ahzab (33:56)
+              </p>
+            </blockquote>
           </div>
         </section>
       </div>
 
       {/* ═══ FOOTER ═══ */}
-      <footer className="border-t border-gray-200 bg-white">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-4">
+      <footer className="border-t border-gray-200 bg-[#1f2937] text-white">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-3">
           <div>
-            <p className="text-lg font-bold text-[#333]">ICQC Masjid</p>
-            <p className="mt-3 text-sm leading-relaxed text-gray-500">
-              ICQC is a 501(c)(3) nonprofit organization serving the Frisco,
-              Plano, Allen, and McKinney communities since 2018.
+            <a href="https://icqcmasjid.org/" target="_blank" rel="noopener noreferrer">
+              <Image
+                src="https://icqcmasjid.org/wp-content/uploads/2021/11/ICQC_Logo_White.png"
+                alt="ICQC White Logo"
+                width={320}
+                height={120}
+                className="h-14 w-auto"
+              />
+            </a>
+            <p className="mt-3 text-sm leading-relaxed text-gray-300">
+              ICQC is a 501(c)(3) nonprofit organization which has been serving the Frisco,
+              Plano, Allen, and McKinney Communities since 2018.
             </p>
-          </div>
-
-          <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-400">
-              Information
-            </p>
-            <p className="flex items-start gap-2 text-sm text-gray-500">
-              <MapPin size={14} className="mt-0.5 shrink-0 text-[#c8923c]" />
-              14800 Lebanon Rd, Frisco TX 75035
-            </p>
-            <p className="mt-2 text-xs text-gray-400">Tax ID: 82-4636988</p>
           </div>
 
           <div>
@@ -887,43 +982,57 @@ const ICQCLanding: React.FC<ICQCLandingProps> = ({
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-sm text-gray-500 transition-colors hover:text-[#c8923c]"
+                    className="text-sm text-gray-300 transition-colors hover:text-amber-300"
                   >
                     {l.label}
                   </a>
                 </li>
               ))}
             </ul>
+            <div className="mt-6">
+              <p className="mb-2 text-xs font-bold uppercase tracking-wider text-gray-400">
+                Subscribe
+              </p>
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  placeholder="Email address"
+                  className="w-full rounded-md border border-gray-600 bg-gray-800 px-3 py-2 text-sm text-white placeholder-gray-500 focus:border-amber-400 focus:outline-none"
+                />
+                <button className="shrink-0 rounded-md bg-[var(--brand)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-dark)]">
+                  Go
+                </button>
+              </div>
+            </div>
           </div>
 
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-wider text-gray-400">
-              Connect
+              Information
             </p>
-            <ul className="space-y-2">
-              {[
-                { icon: <Youtube size={14} />, label: "YouTube", href: "https://www.youtube.com/@icqcmasjid" },
-                { icon: <Facebook size={14} />, label: "Facebook", href: "https://www.facebook.com/icqcmasjid" },
-                { icon: <Play size={14} />, label: "Live Stream", href: "https://icqcmasjid.org/live/" },
-                { icon: <Mail size={14} />, label: "IT@icqcmasjid.org", href: "mailto:it@icqcmasjid.org" },
-              ].map((l) => (
-                <li key={l.label}>
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-[#c8923c]"
-                  >
-                    <span className="text-[#c8923c]">{l.icon}</span>
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="flex items-start gap-2 text-sm text-gray-300">
+              <MapPin size={14} className="mt-0.5 shrink-0 text-amber-300" />
+              14800 Lebanon Rd<br />Frisco TX 75035
+            </p>
+            <p className="mt-3 text-xs text-gray-400">TAX ID: 82-4636988</p>
+            <div className="mt-5 flex gap-3">
+              <a href="https://www.youtube.com/@icqcmasjid" target="_blank" rel="noopener noreferrer" className="text-gray-400 transition-colors hover:text-amber-300">
+                <Youtube size={18} />
+              </a>
+              <a href="https://www.facebook.com/icqcmasjid" target="_blank" rel="noopener noreferrer" className="text-gray-400 transition-colors hover:text-amber-300">
+                <Facebook size={18} />
+              </a>
+              <a href="https://icqcmasjid.org/live/" target="_blank" rel="noopener noreferrer" className="text-gray-400 transition-colors hover:text-amber-300">
+                <Play size={18} />
+              </a>
+              <a href="mailto:it@icqcmasjid.org" className="text-gray-400 transition-colors hover:text-amber-300">
+                <Mail size={18} />
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-gray-100 px-5 py-4">
+        <div className="border-t border-white/10 px-5 py-4">
           <p className="text-center text-xs text-gray-400">
             &copy; {new Date().getFullYear()} Islamic Center of Quad Cities Inc.
             All rights reserved.

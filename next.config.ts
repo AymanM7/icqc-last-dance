@@ -1,7 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  images: {
+    remotePatterns: [
+      { hostname: "icqcmasjid.org" },
+      { hostname: "media.madinaapps.com" },
+      { hostname: "abuic.madinasites.com" },
+      { hostname: "images.unsplash.com" },
+    ],
+  },
 };
 
 export default nextConfig;

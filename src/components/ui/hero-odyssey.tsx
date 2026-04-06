@@ -82,7 +82,7 @@ const ElasticHueSlider: React.FC<ElasticHueSliderProps> = ({
           transition={{ duration: 0.2 }}
           className="mt-2 text-xs text-gray-500"
         >
-          {value}°
+          {value}&deg;
         </motion.div>
       </AnimatePresence>
     </div>
@@ -353,69 +353,31 @@ export const HeroSection: React.FC = () => {
               </svg>
             </div>
             <div className="ml-8 hidden items-center space-x-6 md:flex">
-              <button className="rounded-full bg-gray-800/50 px-4 py-2 text-sm transition-colors hover:bg-gray-700/50">
-                Start
-              </button>
-              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">
-                Home
-              </button>
-              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">
-                Contacts
-              </button>
-              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">
-                Help
-              </button>
-              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">
-                Docs
-              </button>
+              <button className="rounded-full bg-gray-800/50 px-4 py-2 text-sm transition-colors hover:bg-gray-700/50">Start</button>
+              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">Home</button>
+              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">Contacts</button>
+              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">Help</button>
+              <button className="px-4 py-2 text-sm transition-colors hover:text-gray-300">Docs</button>
             </div>
           </div>
           <div className="flex items-center space-x-4">
-            <button className="hidden px-4 py-2 text-sm transition-colors hover:text-gray-300 md:block">
-              Register
-            </button>
-            <button className="rounded-full bg-gray-800/80 px-4 py-2 text-sm backdrop-blur-sm transition-colors hover:bg-gray-700/80">
-              Application
-            </button>
-            <button
-              className="rounded-md p-2 focus:outline-none md:hidden"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
+            <button className="hidden px-4 py-2 text-sm transition-colors hover:text-gray-300 md:block">Register</button>
+            <button className="rounded-full bg-gray-800/80 px-4 py-2 text-sm backdrop-blur-sm transition-colors hover:bg-gray-700/80">Application</button>
+            <button className="rounded-md p-2 focus:outline-none md:hidden" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
               {mobileMenuOpen ? (
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               ) : (
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
               )}
             </button>
           </div>
         </motion.div>
 
         {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-lg md:hidden"
-          >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[9999] bg-black/95 backdrop-blur-lg md:hidden">
             <div className="flex h-full flex-col items-center justify-center space-y-6 text-lg">
               <button className="absolute right-6 top-6 p-2" onClick={() => setMobileMenuOpen(false)}>
-                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
               <button className="rounded-full bg-gray-800/50 px-6 py-3">Start</button>
               <button className="px-6 py-3">Home</button>
@@ -428,113 +390,34 @@ export const HeroSection: React.FC = () => {
           </motion.div>
         )}
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="relative top-[30%] z-[200] w-full"
-        >
-          <motion.div variants={itemVariants}>
-            <FeatureItem name="React" value="for base" position="left-0 sm:left-10 top-40" />
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <FeatureItem name="Tailwind" value="for styles" position="left-1/4 top-24" />
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <FeatureItem
-              name="Framer-motion"
-              value="for animations"
-              position="right-1/4 top-24"
-            />
-          </motion.div>
-          <motion.div variants={itemVariants}>
-            <FeatureItem name="Shaders" value="for lightning" position="right-0 sm:right-10 top-40" />
-          </motion.div>
+        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative top-[30%] z-[200] w-full">
+          <motion.div variants={itemVariants}><FeatureItem name="React" value="for base" position="left-0 sm:left-10 top-40" /></motion.div>
+          <motion.div variants={itemVariants}><FeatureItem name="Tailwind" value="for styles" position="left-1/4 top-24" /></motion.div>
+          <motion.div variants={itemVariants}><FeatureItem name="Framer-motion" value="for animations" position="right-1/4 top-24" /></motion.div>
+          <motion.div variants={itemVariants}><FeatureItem name="Shaders" value="for lightning" position="right-0 sm:right-10 top-40" /></motion.div>
         </motion.div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="relative z-30 mx-auto flex max-w-4xl flex-col items-center text-center"
-        >
-          <ElasticHueSlider
-            value={lightningHue}
-            onChange={setLightningHue}
-            label="Adjust Lightning Hue"
-          />
-          <motion.button
-            variants={itemVariants}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group mb-6 flex items-center space-x-2 rounded-full bg-white/5 px-4 py-2 text-sm transition-all duration-300 hover:bg-white/10 backdrop-blur-sm"
-          >
+        <motion.div variants={containerVariants} initial="hidden" animate="visible" className="relative z-30 mx-auto flex max-w-4xl flex-col items-center text-center">
+          <ElasticHueSlider value={lightningHue} onChange={setLightningHue} label="Adjust Lightning Hue" />
+          <motion.button variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="group mb-6 flex items-center space-x-2 rounded-full bg-white/5 px-4 py-2 text-sm transition-all duration-300 hover:bg-white/10 backdrop-blur-sm">
             <span>Join us for free world</span>
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 16 16"
-              fill="none"
-              className="transform transition-transform duration-300 group-hover:translate-x-1"
-            >
-              <path
-                d="M8 3L13 8L8 13M13 8H3"
-                stroke="white"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="transform transition-transform duration-300 group-hover:translate-x-1"><path d="M8 3L13 8L8 13M13 8H3" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </motion.button>
-
-          <motion.h1 variants={itemVariants} className="mb-2 text-5xl font-light md:text-7xl">
-            Hero Odyssey
-          </motion.h1>
-
-          <motion.h2
-            variants={itemVariants}
-            className="bg-gradient-to-r from-gray-100 via-gray-200 to-gray-300 bg-clip-text pb-3 text-3xl font-light text-transparent md:text-5xl"
-          >
-            Lighting Up The Future
-          </motion.h2>
-
-          <motion.p variants={itemVariants} className="mb-9 max-w-2xl text-gray-400">
-            Lightning animation is 100% code generated, so feel free to customize it to your liking.
-          </motion.p>
-
-          <motion.button
-            variants={itemVariants}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="mt-[100px] rounded-full bg-white/10 px-8 py-3 backdrop-blur-sm transition-colors hover:bg-white/20 sm:mt-[100px]"
-          >
-            Discover Those Worlds
-          </motion.button>
+          <motion.h1 variants={itemVariants} className="mb-2 text-5xl font-light md:text-7xl">Hero Odyssey</motion.h1>
+          <motion.h2 variants={itemVariants} className="bg-gradient-to-r from-gray-100 via-gray-200 to-gray-300 bg-clip-text pb-3 text-3xl font-light text-transparent md:text-5xl">Lighting Up The Future</motion.h2>
+          <motion.p variants={itemVariants} className="mb-9 max-w-2xl text-gray-400">Lightning animation is 100% code generated, so feel free to customize it to your liking.</motion.p>
+          <motion.button variants={itemVariants} whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="mt-[100px] rounded-full bg-white/10 px-8 py-3 backdrop-blur-sm transition-colors hover:bg-white/20 sm:mt-[100px]">Discover Those Worlds</motion.button>
         </motion.div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        className="absolute inset-0 z-0"
-      >
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1 }} className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-black/80" />
         <div className="absolute left-1/2 top-[55%] h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-gradient-to-b from-blue-500/20 to-purple-600/10 blur-3xl" />
-
         <div className="absolute left-1/2 top-0 h-full w-full -translate-x-1/2 transform">
-          <Lightning
-            hue={lightningHue}
-            xOffset={0}
-            speed={1.6}
-            intensity={0.6}
-            size={2}
-          />
+          <Lightning hue={lightningHue} xOffset={0} speed={1.6} intensity={0.6} size={2} />
         </div>
-
         <div className="absolute left-1/2 top-[55%] z-10 h-[600px] w-[600px] -translate-x-1/2 transform rounded-full bg-[radial-gradient(circle_at_25%_90%,_#1e386b_15%,_#000000de_70%,_#000000ed_100%)] backdrop-blur-3xl" />
       </motion.div>
     </div>
   );
 };
-

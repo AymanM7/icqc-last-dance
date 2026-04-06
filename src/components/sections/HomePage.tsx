@@ -8,11 +8,6 @@ import { defaultAnnouncements } from "@/data/announcements";
 import { heroSlides } from "@/data/navigation";
 import { buildLocalTimeTarget, formatDuration } from "@/lib/prayer-utils";
 
-import { TopBar } from "@/components/layout/TopBar";
-import { Header } from "@/components/layout/Header";
-import { MobileNav } from "@/components/layout/MobileNav";
-import { Footer } from "@/components/layout/Footer";
-
 import { HeroCarousel } from "./HeroCarousel";
 import { PrayerTimes } from "./PrayerTimes";
 import { Events } from "./Events";
@@ -23,7 +18,6 @@ import { DownloadApp } from "./DownloadApp";
 import { QuranicVerse } from "./QuranicVerse";
 
 export function HomePage() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [now, setNow] = useState(() => new Date());
   const [eventModal, setEventModal] = useState<EventItem | null>(null);
 
@@ -60,12 +54,8 @@ export function HomePage() {
   const todayFormatted = now.toLocaleDateString("en-US", { day: "2-digit", month: "short" });
 
   return (
-    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
-      <MobileNav open={mobileOpen} onClose={() => setMobileOpen(false)} />
+    <>
       {eventModal && <EventModal event={eventModal} onClose={() => setEventModal(null)} />}
-
-      <TopBar />
-      <Header onMobileOpen={() => setMobileOpen(true)} />
       <HeroCarousel slides={heroSlides} />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-5 sm:py-10 lg:py-12">
@@ -80,8 +70,6 @@ export function HomePage() {
         <DownloadApp />
         <QuranicVerse />
       </main>
-
-      <Footer />
-    </div>
+    </>
   );
 }

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MapPin, Youtube, Facebook, Play, Mail } from "lucide-react";
 
 export function Footer() {
@@ -6,15 +7,16 @@ export function Footer() {
     <footer className="border-t border-gray-200 bg-[#1f2937] text-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 md:grid-cols-3">
         <div>
-          <a href="https://icqcmasjid.org/" target="_blank" rel="noopener noreferrer">
+          <Link href="/">
             <Image
               src="https://icqcmasjid.org/wp-content/uploads/2021/11/ICQC_Logo_White.png"
               alt="ICQC White Logo"
               width={320}
               height={120}
               className="h-14 w-auto"
+              unoptimized
             />
-          </a>
+          </Link>
           <p className="mt-3 text-sm leading-relaxed text-gray-300">
             ICQC is a 501(c)(3) nonprofit organization which has been serving the Frisco,
             Plano, Allen, and McKinney Communities since 2018.
@@ -27,20 +29,20 @@ export function Footer() {
           </p>
           <ul className="space-y-2">
             {[
-              { label: "About ICQC", href: "https://icqcmasjid.org/about-icqc/" },
-              { label: "Events", href: "https://icqcmasjid.org/events/" },
-              { label: "Education", href: "https://icqcmasjid.org/education/" },
-              { label: "Forms", href: "https://icqcmasjid.org/forms/" },
+              { label: "About ICQC", href: "/about" },
+              { label: "Events", href: "/events" },
+              { label: "Education", href: "/education" },
+              { label: "Forms", href: "/forms" },
+              { label: "Gallery", href: "/gallery" },
+              { label: "Year Prayer Times", href: "/yearpt" },
             ].map((l) => (
               <li key={l.label}>
-                <a
+                <Link
                   href={l.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="text-sm text-gray-300 transition-colors hover:text-amber-300"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -77,9 +79,9 @@ export function Footer() {
             <a href="https://www.facebook.com/icqcmasjid" target="_blank" rel="noopener noreferrer" className="text-gray-400 transition-colors hover:text-amber-300">
               <Facebook size={18} />
             </a>
-            <a href="https://icqcmasjid.org/live/" target="_blank" rel="noopener noreferrer" className="text-gray-400 transition-colors hover:text-amber-300">
+            <Link href="/live" className="text-gray-400 transition-colors hover:text-amber-300">
               <Play size={18} />
-            </a>
+            </Link>
             <a href="mailto:it@icqcmasjid.org" className="text-gray-400 transition-colors hover:text-amber-300">
               <Mail size={18} />
             </a>

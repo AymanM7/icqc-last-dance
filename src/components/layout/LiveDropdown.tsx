@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ChevronDown, Radio, Youtube, Facebook } from "lucide-react";
 
 export function LiveDropdown() {
@@ -18,15 +19,13 @@ export function LiveDropdown() {
       </button>
       {open && (
         <div className="absolute right-0 top-full z-50 mt-1 min-w-[200px] rounded-md border border-gray-100 bg-white py-1 shadow-lg">
-          <a
-            href="https://icqcmasjid.org/live/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/live"
             className="flex items-center gap-2 px-4 py-2.5 text-sm text-gray-600 transition-colors hover:bg-gray-50 hover:text-[#e74c3c]"
           >
             <Radio size={13} className="text-[#e74c3c]" />
             LIVE Now At Masjid
-          </a>
+          </Link>
           <a
             href="https://www.youtube.com/@icqcmasjid"
             target="_blank"

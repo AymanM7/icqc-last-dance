@@ -1,48 +1,48 @@
 import type { NavItem } from "@/types";
 
 export const siteNav: NavItem[] = [
-  { label: "Home", href: "#", active: true },
+  { label: "Home", href: "/", active: true },
   {
     label: "About Us",
-    href: "#",
+    href: "/about",
     children: [
-      { label: "About ICQC", href: "https://icqcmasjid.org/about-icqc/", external: true },
-      { label: "Constitution", href: "https://icqcmasjid.org/constitution/", external: true },
-      { label: "Our Imam", href: "https://icqcmasjid.org/our-imam/", external: true },
-      { label: "Current Board", href: "https://icqcmasjid.org/current-board/", external: true },
+      { label: "About ICQC", href: "/about" },
+      { label: "Constitution", href: "/about#constitution" },
+      { label: "Our Imam", href: "/about#imam" },
+      { label: "Current Board", href: "/about#board" },
     ],
   },
-  { label: "Events", href: "#events" },
-  { label: "Gallery", href: "https://icqcmasjid.org/gallery/", external: true },
+  { label: "Events", href: "/events" },
+  { label: "Gallery", href: "/gallery" },
   {
     label: "Forms",
-    href: "#",
+    href: "/forms",
     children: [
-      { label: "Membership", href: "https://icqcmasjid.org/forms/membership/", external: true },
-      { label: "School Excuse Form", href: "https://icqcmasjid.org/forms/", external: true },
+      { label: "Membership", href: "/forms/membership" },
+      { label: "School Excuse Form", href: "/forms#excuse" },
     ],
   },
   {
     label: "Education",
-    href: "#",
+    href: "/education",
     children: [
-      { label: "Nazirah Program", href: "https://icqcmasjid.org/education/nazirah-program/", external: true },
-      { label: "Sunday School", href: "https://icqcmasjid.org/education/sunday-school-registration/", external: true },
+      { label: "Nazirah Program", href: "/education#nazirah" },
+      { label: "Sunday School", href: "/education#sunday-school" },
     ],
   },
   {
     label: "Services",
-    href: "#",
+    href: "/services",
     children: [
-      { label: "Community Assistance", href: "https://icqcmasjid.org/services/community-assistance/", external: true },
+      { label: "Community Assistance", href: "/services#assistance" },
     ],
   },
-  { label: "Youth", href: "https://icqcmasjid.org/youth/", external: true },
+  { label: "Youth", href: "/youth" },
   {
     label: "Duas",
-    href: "#",
+    href: "/duas",
     children: [
-      { label: "40 Durood", href: "https://icqcmasjid.org/duas/40-durood/", external: true },
+      { label: "40 Durood", href: "/duas#40-durood" },
     ],
   },
 ];
